@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.example.budgettracker.viewmodel.BudgetViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvDialogLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="8dp"
+            android:text="@string/enter_monthly_budget"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:layout_marginTop="20dp"
+            android:singleLine="true"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@+id/tvDialogLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:id="@+id/et_budget_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/_000_00"
+            android:inputType="numberDecimal"
+            android:text="@={viewModel.budgetAmount}" />
+
+        <Button
+            app:layout_constraintTop_toBottomOf="@+id/et_budget_input"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_goneMarginTop="20dp"
+            android:id="@+id/btn_save_budget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:onClick="@{() -> viewModel.saveBudget()}"
+            android:text="@string/save" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+
